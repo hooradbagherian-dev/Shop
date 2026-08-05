@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PIXEL STORE | پیکسل استور</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --cyber-purple: #8b5cf6;
+      --dark-steel: #0f172a;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --radius: 12px;
+      --header-bg: #ffffff;
+      --input-bg: #f8fafc;
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --cyber-purple: #8b5cf6;
+      --dark-steel: #1e293b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #1f2937;
+      --header-bg: #111827;
+      --input-bg: #1f2937;
+    }
+
+    *, *::before, *::after { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      font-family: 'Vazirmatn', sans-serif; 
+    }
+
+    html, body { 
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-main); 
+      color: var(--text-main); 
+      display: flex; 
+      flex-direction: column; 
+      min-height: 100vh; 
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    @keyframes liquidGlow {
+      0% { background-position: 0% 50%; box-shadow: 0 0 8px rgba(139, 92, 246, 0.6); }
+      50% { background-position: 100% 50%; box-shadow: 0 0 16px rgba(168, 85, 247, 0.9); }
+      100% { background-position: 0% 50%; box-shadow: 0 0 8px rgba(139, 92, 246, 0.6); }
+    }
+
+    header { 
+      background: var(--header-bg); 
+      position: sticky; 
+      top: 0; 
+      z-index: 100; 
+      border-bottom: 3px solid #8b5cf6; 
+      padding: 10px 12px; 
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+      width: 100%;
+    }
+    
+    .header-container { 
+      max-width: 1200px; 
+      margin: 0 auto; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 10px; 
+      width: 100%;
+    }
+    
+    .header-top { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      width: 100%; 
+    }
+
+    .logo { 
+      font-size: 0.9rem; 
+      font-weight: 900; 
+      color: #ffffff; 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: linear-gradient(125deg, #4c1d95, #8b5cf6, #c084fc, #4c1d95);
+      background-size: 300% 300%;
+      animation: liquidGlow 4s ease infinite;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    .logo span { background: rgba(255, 255, 255, 0.25); color: #fff; font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; }
+    
+    .search-box { width: 100%; }
+    .search-box input { 
+      width: 100%; 
+      padding: 8px 14px; 
+      border-radius: var(--radius); 
+      border: 2px solid var(--border-color); 
+      background: var(--input-bg); 
+      color: var(--text-main);
+      outline: none; 
+      font-size: 0.85rem; 
+      font-weight: 600; 
+    }
+    .search-box input:focus { border-color: #8b5cf6; }
+    
+    @media (min-width: 768px) {
+      .header-container { flex-direction: row; align-items: center; justify-content: space-between; }
+      .search-box { max-width: 350px; }
+      .logo { font-size: 1.2rem; }
+    }
+
+    .nav-actions { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+    .btn { padding: 8px 10px; border-radius: var(--radius); border: none; cursor: pointer; font-weight: 800; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; transition: transform 0.2s; }
+    .btn:active { transform: scale(0.95); }
+    .btn-cyber { background: var(--cyber-purple); color: #fff; }
+    .btn-dark { background: var(--dark-steel); color: #fff; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .theme-toggle-btn { background: var(--border-color); color: var(--text-main); font-size: 1rem; padding: 6px 10px; border-radius: 8px; border: none; cursor: pointer; }
+    
+    .container { 
+      width: 100%;
+      max-width: 1200px; 
+      margin: 15px auto; 
+      padding: 0 12px; 
+      flex: 1; 
+    }
+    
+    .hero-banner { 
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); 
+      color: #fff; 
+      border-radius: 16px; 
+      padding: 20px 16px; 
+      margin-bottom: 15px; 
+      text-align: center; 
+      border-right: 6px solid #8b5cf6;
+      width: 100%;
+    }
+    .hero-banner h1 { font-size: 1.2rem; }
+    .hero-banner p { font-size: 0.8rem; opacity: 0.8; }
+
+    .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; }
+    @media (min-width: 768px) { .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; } }
+    
+    .product-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 10px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; position: relative; width: 100%; }
+    .product-card:hover { border-color: #8b5cf6; transform: translateY(-2px); }
+    .product-img { width: 100%; height: 120px; object-fit: contain; background: var(--input-bg); border-radius: 8px; margin-bottom: 8px; }
+    @media (min-width: 640px) { .product-img { height: 170px; } }
+    
+    .out-of-stock-badge { position: absolute; top: 10px; right: 10px; background: #ef4444; color: #fff; font-size: 0.65rem; font-weight: 900; padding: 2px 6px; border-radius: 6px; }
+    .product-card.out-of-stock { opacity: 0.6; }
+
+    .product-title { font-size: 0.82rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .product-desc-short { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 8px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.6em; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 8px; }
+    .product-price { font-weight: 900; color: #a855f7; font-size: 0.8rem; }
+    
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px); z-index: 200; justify-content: center; align-items: center; padding: 12px; }
+    .modal-content { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto; padding: 20px 16px; position: relative; }
+    .close-btn { position: absolute; top: 12px; left: 15px; font-size: 1.5rem; cursor: pointer; font-weight: bold; }
+    .detail-img { width: 100%; max-height: 220px; object-fit: contain; background: var(--input-bg); margin-bottom: 15px; border-radius: 8px; }
+    .tracking-box { background: rgba(34, 197, 94, 0.1); border: 2px dashed #22c55e; border-radius: 12px; padding: 15px; text-align: center; margin: 15px 0; }
+    .tracking-code { font-size: 1.4rem; font-weight: 900; color: #22c55e; letter-spacing: 2px; margin-top: 5px; user-select: all; }
+
+    .payment-box { background: rgba(2, 132, 199, 0.1); border: 2px dashed #0284c7; border-radius: 12px; padding: 15px; text-align: center; margin: 15px 0; }
+    .card-number { font-size: 1.3rem; font-weight: 900; color: #38bdf8; letter-spacing: 3px; margin: 8px 0; direction: ltr; user-select: all; }
+    
+    .admin-tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--border-color); padding-bottom: 8px; margin-bottom: 16px; overflow-x: auto; }
+    .tab-btn { padding: 8px 12px; border-radius: 8px; border: none; background: var(--input-bg); cursor: pointer; font-weight: 800; font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+    .tab-btn.active { background: var(--cyber-purple); color: #fff; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .form-group { margin-bottom: 12px; text-align: right; }
+    .form-group label { display: block; font-weight: 800; margin-bottom: 6px; font-size: 0.85rem; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main); outline: none; }
+    .admin-card-item { background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 0.85rem; text-align: right; }
+    .admin-card-header { display: flex; justify-content: space-between; align-items: center; font-weight: 900; color: #a855f7; margin-bottom: 8px; border-bottom: 1px dashed var(--border-color); padding-bottom: 6px; }
+    .cart-badge { background: #fff; color: #7c3aed; border-radius: 50%; padding: 1px 6px; font-size: 0.75rem; font-weight: 900; }
+    
+    .receipt-preview { width: 100%; max-height: 150px; object-fit: contain; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border-color); cursor: pointer; }
+
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 25px 16px; margin-top: 30px; font-size: 0.85rem; line-height: 1.8; border-top: 4px solid #8b5cf6; width: 100%; }
+    .footer-contact-box { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .phone-num { color: #fff; font-weight: 900; font-size: 1.1rem; direction: ltr; background: rgba(255,255,255,0.08); padding: 4px 14px; border-radius: 8px; }
+    .footer-socials { display: flex; justify-content: center; align-items: center; gap: 12px; }
+    .social-icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .social-icon-btn svg { width: 22px; height: 22px; fill: #ffffff; }
+    .btn-wa-bg { background: #25D366; } .btn-tg-bg { background: #0088cc; } .btn-phone-bg { background: var(--cyber-purple); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printableInvoice, #printableInvoice * { visibility: visible; }
+      #printableInvoice { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="header-top">
+        <div class="logo" id="logoBtn">PIXEL STORE <span>PRO</span></div>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeIcon">🌙</button>
+          <button class="btn btn-cyber" onclick="openCartModal()">🛒 <span class="cart-badge" id="cartCount">0</span></button>
+          <button class="btn btn-dark" id="adminHiddenBtn" style="display: none;" onclick="openAdminAuthModal()">⚙️ مدیریت</button>
+        </div>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="جستجوی محصول..." oninput="filterProducts()">
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero-banner">
+      <h1>PIXEL STORE GAMING</h1>
+      <p>تجهیزات گیمینگ حرفه‌ای با بهترین کیفیت</p>
+    </div>
+
+    <h2 style="margin-bottom: 12px; font-size: 1rem; font-weight: 900;">⚡ محصولات جدید</h2>
+    <div class="products-grid" id="productsGrid">
+      <div style="grid-column: span 2; text-align: center; padding: 40px; color: var(--text-muted); font-weight: bold;">
+        ⏳ در حال دریافت اطلاعات از دیتابیس آنلاین...
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal" id="adminAuthModal">
+    <div class="modal-content" style="max-width: 360px; text-align: center;">
+      <span class="close-btn" onclick="closeModal('adminAuthModal')">&times;</span>
+      <h3 style="margin-bottom: 15px;">🔐 ورود به پنل مدیریت</h3>
+      <div class="form-group"><input type="password" id="adminPassInput" placeholder="رمز عبور"></div>
+      <button class="btn btn-cyber" style="width: 100%; justify-content: center;" onclick="checkAdminPassword()">ورود</button>
+    </div>
+  </div>
+
+  <div class="modal" id="detailModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('detailModal')">&times;</span>
+      <img src="" id="modalImg" class="detail-img" alt="">
+      <h2 id="modalTitle" style="margin-bottom: 8px;"></h2>
+      <h3 id="modalPrice" style="color: #a855f7; margin-bottom: 12px;"></h3>
+      <p id="modalDesc" style="color: var(--text-muted); margin-bottom: 20px;"></p>
+      <button class="btn btn-cyber" style="width: 100%; justify-content: center;" id="modalAddBtn">افزودن به سبد خرید</button>
+    </div>
+  </div>
+
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('cartModal')">&times;</span>
+      <h2>🛒 سبد خرید</h2>
+      <div id="cartItemsList" style="margin: 15px 0;"></div>
+      <div style="display: flex; justify-content: space-between; font-weight: 900; margin-bottom: 15px;">
+        <span>جمع کل:</span><span id="cartTotalSum" style="color: #a855f7;">۰ تومان</span>
+      </div>
+      <form id="checkoutForm" onsubmit="proceedToPayment(event)">
+        <div class="form-group"><label>نام:</label><input type="text" id="custName" required></div>
+        <div class="form-group"><label>شماره تماس:</label><input type="tel" id="custPhone" required></div>
+        <div class="form-group"><label>آدرس:</label><textarea id="custAddress" required rows="2"></textarea></div>
+        <button type="submit" class="btn btn-dark" style="width: 100%; justify-content: center;">ادامه جهت پرداخت کارت به کارت</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال پرداخت کارت به کارت همراه با آپلود فیش -->
+  <div class="modal" id="paymentModal">
+    <div class="modal-content" style="max-width: 450px; text-align: center;">
+      <span class="close-btn" onclick="closeModal('paymentModal')">&times;</span>
+      <h2>💳 کارت به کارت</h2>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:5px;">لطفاً مبلغ را واریز کرده و عکس فیش واریزی را بارگذاری کنید.</p>
+      <div class="payment-box">
+        <div style="font-size:0.85rem; color:#38bdf8; font-weight:bold;">مبلغ قابل پرداخت: <span id="payTotalAmount" style="font-size:1.1rem; color:#a855f7;"></span></div>
+        <div class="card-number" id="payCardNum">۶۰۳۷-۹۹۷۹-۰۰۰۰-۰۰۰۰</div>
+        <div style="font-size:0.85rem; font-weight:bold;" id="payCardOwner">به نام: مدیریت پیکسل استور</div>
+        <div style="font-size:0.75rem; color:var(--text-muted);" id="payBankName">بانک ملی</div>
+      </div>
+      
+      <div class="form-group" style="margin-bottom: 15px;">
+        <label>📸 عکس فیش واریزی (اختیاری اما پیشنهادی):</label>
+        <input type="file" id="receiptFile" accept="image/*" style="padding: 6px;">
+      </div>
+
+      <button class="btn btn-cyber" id="submitPaymentBtn" style="width: 100%; justify-content: center; padding: 12px; font-size: 0.9rem;" onclick="submitFinalOrder()">✅ ثبت نهایی و تکمیل سفارش</button>
+    </div>
+  </div>
+
+  <div class="modal" id="successModal">
+    <div class="modal-content" style="max-width: 450px; text-align: center;" id="printableInvoice">
+      <span class="close-btn" onclick="closeModal('successModal')">&times;</span>
+      <div style="font-size: 2.5rem;">🎉</div>
+      <h2>سفارش ثبت شد!</h2>
+      <div class="tracking-box">
+        <div>کد پیگیری شما:</div>
+        <div class="tracking-code" id="displayTrackingCode">PX-000000</div>
+      </div>
+      <div id="invoiceDetails" style="text-align: right; background: var(--input-bg); padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.85rem; line-height: 1.6;"></div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-dark" style="flex: 1; justify-content: center;" onclick="window.print()">🖨️ چاپ فاکتور</button>
+        <button class="btn btn-cyber" style="flex: 1; justify-content: center;" onclick="closeModal('successModal')">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
+      <h2>⚙️ پنل مدیریت</h2>
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('tabOrders', event)">📦 سفارشات</button>
+        <button class="tab-btn" onclick="switchTab('tabManage', event)">📝 مدیریت محصولات</button>
+        <button class="tab-btn" onclick="switchTab('tabAdd', event)">➕ افزودن محصول</button>
+        <button class="tab-btn" onclick="switchTab('tabPaymentSetting', event)">💳 تنظیمات پرداخت</button>
+      </div>
+      <div id="tabOrders" class="tab-content active"><div id="ordersContainer"></div></div>
+      <div id="tabManage" class="tab-content"><div id="manageContainer"></div></div>
+      <div id="tabAdd" class="tab-content">
+        <form onsubmit="addNewProduct(event)">
+          <div class="form-group"><label>نام محصول:</label><input type="text" id="pName" required></div>
+          <div class="form-group"><label>قیمت (تومان):</label><input type="number" id="pPrice" required></div>
+          <div class="form-group">
+            <label>دسته‌بندی:</label>
+            <select id="pCategory">
+              <option value="موس و کیبورد">موس و کیبورد</option>
+              <option value="هدست و هدفون">هدست و هدفون</option>
+              <option value="اکانت و بازی">اکانت و بازی</option>
+              <option value="سایر لوازم">سایر لوازم</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>وضعیت موجودی:</label>
+            <select id="pInStock">
+              <option value="true">موجود در انبار</option>
+              <option value="false">ناموجود / تمام شده</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>انتخاب عکس از گالری:</label>
+            <input type="file" id="pImageFile" accept="image/*" style="padding: 6px;">
+          </div>
+          <div class="form-group">
+            <label>یا لینک اینترنتی عکس (اختیاری):</label>
+            <input type="url" id="pImgUrl" placeholder="https://...">
+          </div>
+          <div class="form-group"><label>توضیحات:</label><textarea id="pDesc" rows="3" required></textarea></div>
+          <button type="submit" id="saveBtn" class="btn btn-cyber" style="width: 100%; justify-content: center;">ذخیره در دیتابیس آنلاین</button>
+        </form>
+      </div>
+      <div id="tabPaymentSetting" class="tab-content">
+        <form onsubmit="savePaymentSettings(event)">
+          <div class="form-group"><label>شماره کارت:</label><input type="text" id="settingCardNum" placeholder="6037000000000000" required></div>
+          <div class="form-group"><label>نام صاحب حساب:</label><input type="text" id="settingCardOwner" placeholder="به نام..." required></div>
+          <div class="form-group"><label>نام بانک:</label><input type="text" id="settingBankName" placeholder="بانک ملی..." required></div>
+          <button type="submit" class="btn btn-cyber" style="width: 100%; justify-content: center;">ذخیره تنظیمات کارت</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>اگر مشکل یا باگی در سایت دیدید و یا پیشنهادی برای بهتر شدن سایت داشتید با ما در ارتباط باشید.</p>
+    <div class="footer-contact-box">
+      <div class="phone-num">09015924301</div>
+      <div class="footer-socials">
+        <a href="https://wa.me/989015924301" target="_blank" class="social-icon-btn btn-wa-bg"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.157 4.228 4.228-1.127z"/></svg></a>
+        <a href="https://t.me/09015924301" target="_blank" class="social-icon-btn btn-tg-bg"><svg viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.536-.197 1.006.128.832.942z"/></svg></a>
+        <a href="tel:09015924301" class="social-icon-btn btn-phone-bg"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1v3.49c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = "https://6a675252189fe5869eb75cd7.mockapi.io"; 
+    let products = [];
+    let cart = [];
+    let pendingOrderData = null;
+
+    // تم (Dark / Light)
+    function initTheme() {
+      const savedTheme = localStorage.getItem('pixel_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.getElementById('themeIcon').innerText = savedTheme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('pixel_theme', newTheme);
+      document.getElementById('themeIcon').innerText = newTheme === 'dark' ? '☀️' : '🌙';
+    }
+
+    // تنظیمات کارت بانکی
+    let paymentConfig = {
+      cardNumber: localStorage.getItem('pixel_card_num') || '۶۰۳۷-۰۰۰۰-۰۰۰۰-۰۰۰۰',
+      cardOwner: localStorage.getItem('pixel_card_owner') || 'مدیریت پیکسل استور',
+      bankName: localStorage.getItem('pixel_bank_name') || 'بانک ملی'
+    };
+
+    // الگوریتم ورود مخفی مدیریت (۳ بار کلیک روی لوگو)
+    let logoClickCount = 0;
+    let logoClickTimer;
+    document.getElementById('logoBtn').addEventListener('click', () => {
+      logoClickCount++;
+      clearTimeout(logoClickTimer);
+      if (logoClickCount >= 3) {
+        logoClickCount = 0;
+        openAdminAuthModal();
+      } else {
+        logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1000);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        openAdminAuthModal();
+      }
+    });
+
+    async function fetchProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = `
+        <div style="grid-column: span 2; text-align: center; padding: 30px; color: var(--text-muted); font-weight: bold;">
+          ⏳ در حال دریافت اطلاعات از سرور...
+        </div>
+      `;
+      
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+        const res = await fetch(`${API_BASE}/products`, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if(!res.ok) throw new Error("خطا در پاسخ سرور");
+        products = await res.json();
+        renderProducts(products);
+      } catch (err) {
+        console.error("Database Error:", err);
+        grid.innerHTML = `
+          <div style="grid-column: span 2; text-align: center; padding: 20px; background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-radius: 12px; color: #ef4444;">
+            <p style="margin-bottom: 10px; font-weight: bold;">ارتباط با سرور برقرار نشد!</p>
+            <button class="btn btn-cyber" style="margin: 0 auto;" onclick="fetchProducts()">🔄 تلاش مجدد</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderProducts(items) {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = '';
+
+      if(!items || items.length === 0) {
+        grid.innerHTML = '<p style="color:var(--text-muted); grid-column: span 2; text-align:center; padding: 20px;">محصولی یافت نشد.</p>';
+        return;
+      }
+
+      items.forEach(p => {
+        if(!p) return;
+        const isAvailable = p.inStock === undefined || p.inStock === true || p.inStock === "true";
+        const safeName = p.name || 'محصول بدون نام';
+        const safePrice = Number(p.price || 0).toLocaleString('fa-IR');
+        const safeDesc = p.desc || '';
+
+        grid.innerHTML += `
+          <div class="product-card ${!isAvailable ? 'out-of-stock' : ''}" onclick="openDetailModal('${p.id}')">
+            ${!isAvailable ? '<div class="out-of-stock-badge">ناموجود</div>' : ''}
+            <img src="${p.img || 'https://via.placeholder.com/150'}" class="product-img" alt="${safeName}">
+            <div class="product-title">${safeName}</div>
+            <div class="product-desc-short">${safeDesc}</div>
+            <div class="product-bottom">
+              <div class="product-price">${safePrice} تومان</div>
+              <button class="btn btn-cyber" ${!isAvailable ? 'disabled style="opacity:0.5;"' : ''} onclick="event.stopPropagation(); addToCart('${p.id}')">🛒</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterProducts() {
+      const query = (document.getElementById('searchInput').value || '').toLowerCase();
+      const filtered = products.filter(p => p && ((p.name && p.name.toLowerCase().includes(query)) || (p.desc && p.desc.toLowerCase().includes(query))));
+      renderProducts(filtered);
+    }
+
+    function openDetailModal(id) {
+      const p = products.find(item => item && item.id == id);
+      if(!p) return;
+      const isAvailable = p.inStock === undefined || p.inStock === true || p.inStock === "true";
+      document.getElementById('modalImg').src = p.img || 'https://via.placeholder.com/150';
+      document.getElementById('modalTitle').innerText = p.name || '';
+      document.getElementById('modalPrice').innerText = Number(p.price || 0).toLocaleString('fa-IR') + ' تومان';
+      document.getElementById('modalDesc').innerText = p.desc || '';
+      const addBtn = document.getElementById('modalAddBtn');
+      if(isAvailable) {
+        addBtn.disabled = false;
+        addBtn.innerText = "افزودن به سبد خرید";
+        addBtn.onclick = () => { addToCart(p.id); closeModal('detailModal'); };
+      } else {
+        addBtn.disabled = true;
+        addBtn.innerText = "محصول ناموجود است";
+      }
+      document.getElementById('detailModal').style.display = 'flex';
+    }
+
+    function addToCart(id) {
+      const p = products.find(item => item && item.id == id);
+      if(p) {
+        cart.push(p);
+        updateCartUI();
+        alert('به سبد خرید اضافه شد!');
+      }
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartCount').innerText = cart.length;
+      const list = document.getElementById('cartItemsList');
+      list.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, i) => {
+        total += Number(item.price || 0);
+        list.innerHTML += `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; background:var(--input-bg); padding:8px; border-radius:8px;">
+            <span>${item.name}</span>
+            <button onclick="removeFromCart(${i})" style="background:none; border:none; color:red; cursor:pointer;">❌</button>
+          </div>
+        `;
+      });
+      document.getElementById('cartTotalSum').innerText = total.toLocaleString('fa-IR') + ' تومان';
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function openCartModal() {
+      updateCartUI();
+      document.getElementById('cartModal').style.display = 'flex';
+    }
+
+    function proceedToPayment(e) {
+      e.preventDefault();
+      if(cart.length === 0) return alert('سبد خرید شما خالی است!');
+      
+      const custName = document.getElementById('custName').value;
+      const custPhone = document.getElementById('custPhone').value;
+      const custAddress = document.getElementById('custAddress').value;
+      const totalAmount = cart.reduce((sum, i) => sum + Number(i.price || 0), 0);
+      const itemsText = cart.map(i => i.name).join('، ');
+
+      pendingOrderData = {
+        name: custName,
+        phone: custPhone,
+        address: custAddress,
+        items: itemsText,
+        total: totalAmount
+      };
+
+      document.getElementById('payTotalAmount').innerText = totalAmount.toLocaleString('fa-IR') + ' تومان';
+      document.getElementById('payCardNum').innerText = paymentConfig.cardNumber;
+      document.getElementById('payCardOwner').innerText = "به نام: " + paymentConfig.cardOwner;
+      document.getElementById('payBankName').innerText = paymentConfig.bankName;
+
+      closeModal('cartModal');
+      document.getElementById('paymentModal').style.display = 'flex';
+    }
+
+    async function submitFinalOrder() {
+      if(!pendingOrderData) return;
+
+      const submitBtn = document.getElementById('submitPaymentBtn');
+      submitBtn.innerText = "در حال ثبت سفارش...";
+      submitBtn.disabled = true;
+
+      const receiptFileInput = document.getElementById('receiptFile');
+
+      const sendOrderRequest = async (receiptImg) => {
+        const trackCode = 'PX-' + Math.floor(100000 + Math.random() * 900000);
+        const newOrder = {
+          trackingCode: trackCode,
+          receiptImg: receiptImg || '',
+          ...pendingOrderData
+        };
+
+        try {
+          const res = await fetch(`${API_BASE}/orders`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(newOrder)
+          });
+          if(!res.ok) throw new Error("ثبت سفارش ناموفق");
+          
+          document.getElementById('invoiceDetails').innerHTML = `
+            <div><strong>خریدار:</strong> ${newOrder.name}</div>
+            <div><strong>تلفن:</strong> ${newOrder.phone}</div>
+            <div><strong>اقلام:</strong> ${newOrder.items}</div>
+            <div><strong>مبلغ کل:</strong> ${newOrder.total.toLocaleString('fa-IR')} تومان</div>
+          `;
+
+          cart = [];
+          pendingOrderData = null;
+          updateCartUI();
+          closeModal('paymentModal');
+          document.getElementById('checkoutForm').reset();
+          receiptFileInput.value = '';
+          document.getElementById('displayTrackingCode').innerText = trackCode;
+          document.getElementById('successModal').style.display = 'flex';
+        } catch (err) {
+          alert('خطا در ثبت سفارش!');
+        } finally {
+          submitBtn.innerText = "✅ ثبت نهایی و تکمیل سفارش";
+          submitBtn.disabled = false;
+        }
+      };
+
+      if (receiptFileInput.files && receiptFileInput.files[0]) {
+        compressImage(receiptFileInput.files[0], function(compressedBase64) {
+          sendOrderRequest(compressedBase64);
+        });
+      } else {
+        sendOrderRequest('');
+      }
+    }
+
+    function openAdminAuthModal() {
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('adminAuthModal').style.display = 'flex';
+    }
+
+    function checkAdminPassword() {
+      if(document.getElementById('adminPassInput').value === 'bademjoon') {
+        closeModal('adminAuthModal');
+        loadAdminData();
+        document.getElementById('adminModal').style.display = 'flex';
+      } else {
+        alert('رمز عبور اشتباه است!');
+      }
+    }
+
+    async function loadAdminData() {
+      try {
+        const resOrders = await fetch(`${API_BASE}/orders`);
+        const orders = await resOrders.json();
+        const ordersCont = document.getElementById('ordersContainer');
+        ordersCont.innerHTML = (orders && orders.length) ? '' : '<p>هنوز سفارشی ثبت نشده است.</p>';
+        if(orders && orders.length) {
+          orders.forEach(o => {
+            ordersCont.innerHTML += `
+              <div class="admin-card-item">
+                <div class="admin-card-header">
+                  <span>👤 ${o.name || ''}</span>
+                  <span>${Number(o.total || 0).toLocaleString('fa-IR')} تومان</span>
+                </div>
+                <div><strong>کد پیگیری:</strong> ${o.trackingCode || 'ندارد'}</div>
+                <div><strong>تلفن:</strong> ${o.phone || ''}</div>
+                <div><strong>آدرس:</strong> ${o.address || ''}</div>
+                <div><strong>اقلام:</strong> ${o.items || ''}</div>
+                ${o.receiptImg ? `
+                  <div style="margin-top:8px;">
+                    <strong>فیش واریزی:</strong><br>
+                    <img src="${o.receiptImg}" class="receipt-preview" onclick="window.open('${o.receiptImg}', '_blank')">
+                  </div>
+                ` : '<div style="margin-top:6px; color:var(--text-muted);">فیش واریزی آپلود نشده است.</div>'}
+                <div style="margin-top: 10px; text-align: left;">
+                  <button class="btn btn-danger" onclick="deleteOrder('${o.id}')">🗑️ حذف سفارش</button>
+                </div>
+              </div>
+            `;
+          });
+        }
+      } catch (err) {
+        console.error('خطا در دریافت سفارشات');
+      }
+
+      const manageCont = document.getElementById('manageContainer');
+      manageCont.innerHTML = '';
+      products.forEach(p => {
+        if(!p) return;
+        const isAvailable = p.inStock === undefined || p.inStock === true || p.inStock === "true";
+        manageCont.innerHTML += `
+          <div class="admin-card-item" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong>${p.name || ''}</strong> - ${Number(p.price || 0).toLocaleString('fa-IR')} تومان 
+              <span style="color:${isAvailable ? 'green' : 'red'}; font-size:0.75rem;">(${isAvailable ? 'موجود' : 'ناموجود'})</span>
+            </div>
+            <button onclick="deleteProduct('${p.id}')" style="background:#ef4444; color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;">حذف</button>
+          </div>
+        `;
+      });
+
+      document.getElementById('settingCardNum').value = paymentConfig.cardNumber;
+      document.getElementById('settingCardOwner').value = paymentConfig.cardOwner;
+      document.getElementById('settingBankName').value = paymentConfig.bankName;
+    }
+
+    async function deleteOrder(id) {
+      if(confirm('آیا از حذف این سفارش مطمئن هستید؟')) {
+        try {
+          const res = await fetch(`${API_BASE}/orders/${id}`, { method: 'DELETE' });
+          if(res.ok) {
+            alert('سفارش حذف شد');
+            loadAdminData();
+          } else {
+            alert('خطا در حذف سفارش!');
+          }
+        } catch (err) {
+          alert('خطا در ارتباط با دیتابیس!');
+        }
+      }
+    }
+
+    function savePaymentSettings(e) {
+      e.preventDefault();
+      paymentConfig.cardNumber = document.getElementById('settingCardNum').value.trim();
+      paymentConfig.cardOwner = document.getElementById('settingCardOwner').value.trim();
+      paymentConfig.bankName = document.getElementById('settingBankName').value.trim();
+
+      localStorage.setItem('pixel_card_num', paymentConfig.cardNumber);
+      localStorage.setItem('pixel_card_owner', paymentConfig.cardOwner);
+      localStorage.setItem('pixel_bank_name', paymentConfig.bankName);
+
+      alert('تنظیمات شماره کارت با موفقیت ذخیره شد!');
+    }
+
+    function compressImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          const maxDim = 300;
+          if (width > height) {
+            if (width > maxDim) { height *= maxDim / width; width = maxDim; }
+          } else {
+            if (height > maxDim) { width *= maxDim / height; height = maxDim; }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          callback(canvas.toDataURL('image/jpeg', 0.6));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function addNewProduct(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('saveBtn');
+      saveBtn.innerText = "در حال ذخیره‌سازی...";
+      saveBtn.disabled = true;
+
+      const fileInput = document.getElementById('pImageFile');
+      const urlInput = document.getElementById('pImgUrl').value.trim();
+      const name = document.getElementById('pName').value;
+      const price = Number(document.getElementById('pPrice').value);
+      const category = document.getElementById('pCategory').value;
+      const inStock = document.getElementById('pInStock').value === "true";
+      const desc = document.getElementById('pDesc').value;
+
+      const sendReq = async (imgData) => {
+        try {
+          const res = await fetch(`${API_BASE}/products`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ name, price, img: imgData, desc, category, inStock })
+          });
+          if(res.ok) {
+            alert('محصول با موفقیت ذخیره شد!');
+            document.getElementById('pName').value = '';
+            document.getElementById('pPrice').value = '';
+            document.getElementById('pImgUrl').value = '';
+            fileInput.value = '';
+            document.getElementById('pDesc').value = '';
+            await fetchProducts();
+            loadAdminData();
+          } else {
+            alert('خطا در ثبت!');
+          }
+        } catch (err) {
+          alert('خطا در ارتباط با دیتابیس آنلاین!');
+        } finally {
+          saveBtn.innerText = "ذخیره در دیتابیس آنلاین";
+          saveBtn.disabled = false;
+        }
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        compressImage(fileInput.files[0], function(compressedBase64) {
+          sendReq(compressedBase64);
+        });
+      } else if (urlInput) {
+        sendReq(urlInput);
+      } else {
+        sendReq('https://via.placeholder.com/150');
+      }
+    }
+
+    async function deleteProduct(id) {
+      if(confirm('آیا از حذف این محصول اطمینان دارید؟')) {
+        try {
+          const res = await fetch(`${API_BASE}/products/${id}`, { method: 'DELETE' });
+          if(res.ok) {
+            await fetchProducts();
+            loadAdminData();
+          } else {
+            alert('خطا در حذف محصول!');
+          }
+        } catch (err) {
+          alert('خطا در ارتباط با دیتابیس!');
+        }
+      }
+    }
+
+    function switchTab(tabId, e) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      e.target.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      fetchProducts();
+    });
+  </script>
+</body>
+</html>
